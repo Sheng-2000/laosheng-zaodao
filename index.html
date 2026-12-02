@@ -986,6 +986,7 @@ body, .header, .brand-icon {
 // 每条 { date:"YYYYMMDD", weekday:"星期X", slot:"pre"|"post"|"", title:"..." }
 // slot 与文件名前缀对应：pre=盘前_、post=盘后_、空=无前缀；title 采用「日期 周X·要点1·要点2·要点3」≤50 字
 const reports = [
+{ date: "20261203", weekday: "星期四", slot: "pre", title: "12/03 周四盘前·隔夜美股分化英伟达跌3%·A股缩量高低切换·红利回调科技领涨" },
 { date: "20261202", weekday: "星期三", slot: "post", title: "12/02 周三盘后·沪指涨0.40%科创50涨1.90%·华为算力航天领涨·缩量红利回调" },
 { date: "20261202", weekday: "星期三", slot: "pre", title: "12/02 周三盘前·隔夜美股续涨纳指1.31%·A股缩量回调题材退潮·红利地产护盘" },
 { date: "20261201", weekday: "星期二", slot: "post", title: "12/01 周二盘后·沪指跌0.58%科创50跌3.54%·稀土地产逆势走强·红利护盘" },
@@ -998,8 +999,6 @@ const reports = [
 { date: "20261128", weekday: "星期六", slot: "pre", title: "11/28 周六盘前·A股大奇迹日科创50暴涨15%·成交2万亿科技领涨·红利逆势回调" },
 { date: "20261127", weekday: "星期五", slot: "post", title: "11/27 周五盘后·沪指涨3.73%创业板飙11.6%·成交2万亿科技暴涨·银行红利逆势跌" },
 { date: "20261127", weekday: "星期五", slot: "pre", title: "11/27 周五盘前·隔夜道指翻红纳指跌0.62%·银行创新高护盘·油价大涨黄金探底" },
-{ date: "20261126", weekday: "星期四", slot: "post", title: "11/26 周四盘后·沪指微涨银行创新高·南向流出缩量磨底·黄金深V" },
-{ date: "20261126", weekday: "星期四", slot: "pre", title: "11/26 周四盘前·隔夜道指翻红纳指跌0.62%·A股缩量破位银行创新高·黄金失守3500" },
 ]
 
 // ⚠️ 云端门户跳转铁律（2026-11-17 升级）：所有链接必须是绝对 URL，key 按时段区分。
@@ -1007,6 +1006,7 @@ const reports = [
 // 已生成的报告 → 资料库 page 节点绝对链接；未生成的期次 → 公开静态站带前缀文件名的绝对 URL。
 // 🚫 严禁退回相对文件名：资料库页面环境下会解析成 /space/d/xxx 而 404。
 const REPORT_URLS = {
+  "20261203_pre": "https://sheng-2000.github.io/laosheng-zaodao/盘前_老盛早知道_20261203.html",
   "20261202_post": "https://sheng-2000.github.io/laosheng-zaodao/盘后_老盛早知道_20261202.html",
   "20261202_pre": "https://sheng-2000.github.io/laosheng-zaodao/盘前_老盛早知道_20261202.html",
   "20261201_post": "https://sheng-2000.github.io/laosheng-zaodao/盘后_老盛早知道_20261201.html",
@@ -1019,8 +1019,6 @@ const REPORT_URLS = {
   "20261128_pre": "https://sheng-2000.github.io/laosheng-zaodao/盘前_老盛早知道_20261128.html",
   "20261127_post": "https://sheng-2000.github.io/laosheng-zaodao/盘后_老盛早知道_20261127.html",
   "20261127_pre": "https://sheng-2000.github.io/laosheng-zaodao/盘前_老盛早知道_20261127.html",
-  "20261126_post": "https://sheng-2000.github.io/laosheng-zaodao/盘后_老盛早知道_20261126.html",
-  "20261126_pre": "https://sheng-2000.github.io/laosheng-zaodao/盘前_老盛早知道_20261126.html",
 };
 const STATIC_BASE = "https://sheng-2000.github.io/laosheng-zaodao/";
 // 时段前缀：pre=盘前_、post=盘后_、其余=空串
