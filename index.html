@@ -986,6 +986,7 @@ body, .header, .brand-icon {
 // 每条 { date:"YYYYMMDD", weekday:"星期X", slot:"pre"|"post"|"", title:"..." }
 // slot 与文件名前缀对应：pre=盘前_、post=盘后_、空=无前缀；title 采用「日期 周X·要点1·要点2·要点3」≤50 字
 const reports = [
+  { date: "20261212", weekday: "星期六", slot: "post", title: "12/12 周六盘后·周末休市复盘11日·沪指跌0.65%红利护盘·纳指反弹油价暴跌" },
   { date: "20261212", weekday: "星期六", slot: "pre", title: "12/12 周六盘前·隔夜纳指反弹1.09%·A股缩量跌0.65%·油价暴跌5%亚太重挫" },
   { date: "20261211", weekday: "星期五", slot: "post", title: "12/11 周五盘后·沪指低开企稳跌0.65%守住3600·大消费红利护盘·隔夜美股暴跌3%" },
   { date: "20261211", weekday: "星期五", slot: "pre", title: "12/11 周五盘前·隔夜美股暴跌3%费半重挫·沪指放量涨0.49%红利抗跌·金价暴跌近4%" },
@@ -1005,6 +1006,7 @@ const reports = [
 // 已生成的报告 → 资料库 page 节点绝对链接；未生成的期次 → 公开静态站带前缀文件名的绝对 URL。
 // 🚫 严禁退回相对文件名：资料库页面环境下会解析成 /space/d/xxx 而 404。
 const REPORT_URLS = {
+  "20261212_post": "https://sheng-2000.github.io/laosheng-zaodao/盘后_老盛早知道_20261212.html",
   "20261212_pre": "https://sheng-2000.github.io/laosheng-zaodao/盘前_老盛早知道_20261212.html",
   "20261211_post": "https://sheng-2000.github.io/laosheng-zaodao/盘后_老盛早知道_20261211.html",
   "20261211_pre": "https://sheng-2000.github.io/laosheng-zaodao/盘前_老盛早知道_20261211.html",
